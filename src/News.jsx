@@ -6,6 +6,20 @@ function News() {
 
         <div className="news-item">
           <div className="news-date">
+            July 02, 2026
+          </div>
+
+          <div className="news-content">
+            <p>
+              What you know, How you act: Transactional VR Authentication has been{" "}
+              <strong>ACCEPTED</strong> for publication at the 28th ACM International
+              Conference on Multimodal Interaction (ACM ICMI 2026) as a long paper.
+            </p>
+          </div>
+        </div>
+        
+        <div className="news-item">
+          <div className="news-date">
             April 22, 2026
           </div>
 
@@ -15,7 +29,7 @@ function News() {
               role as Secretary of the Pakistani Students Association.
             </p>
 
-            <div className="news-images two-images">
+            <div className="news-images">
               <img src="/b1.jpg" alt="b 1" />
               <img src="/b2.jpg" alt="b 2" />
             </div>
@@ -63,7 +77,7 @@ function News() {
               (Universidad Carlos III de Madrid) in Madrid, Spain.
             </p>
 
-            <div className="news-images news-images-featured">
+            <div className="news-images">
             <img
                 src="/c1.jpg"
                 alt="News image 1"
@@ -155,7 +169,7 @@ function News() {
             <p>
             Celebrating the conferral of my Master of Science degree in Computer Science
             </p>
-            <div className="news-images news-images-featured">
+            <div className="news-images">
             <img
                 src="/m1.jpg"
                 alt="News image 1"
@@ -174,7 +188,6 @@ function News() {
             </div>
           </div>
         </div>
-
 
       </section>
     </main>

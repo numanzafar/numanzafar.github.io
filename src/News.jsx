@@ -6,6 +6,21 @@ function News() {
 
         <div className="news-item">
           <div className="news-date">
+            October 29, 2026
+          </div>
+
+          <div className="news-content">
+            <p>
+              ACM IUI 2027 – Conditionally Accepted | Review Score: 4/5 | (ICORE 2026 A-Ranked) <br></br>
+              Pairwise Trajectory Matching in Mid-Air PIN Entry for Behavioral Biometric Authentication in Virtual Reality, has been{" "}
+              <strong>ACCEPTED</strong> for publication at the 32nd ACM Conference on 
+              Intelligent User Interfaces (ACM IUI 2027) as a long paper.
+            </p>
+          </div>
+        </div>
+
+        <div className="news-item">
+          <div className="news-date">
             July 02, 2026
           </div>
 

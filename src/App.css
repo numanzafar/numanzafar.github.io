@@ -127,10 +127,42 @@ a {
   align-items: start;
 }
 
-.hero-image img {
-  max-width: 320px;
-  height: auto;
+.profile-photo {
+  position: relative;
+  width: 320px;
+  max-width: 100%;
+  aspect-ratio: 854 / 920;
+}
+
+.profile-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
   display: block;
+}
+
+/* 10s loop: 5s per photo, including a 0.4s fade */
+.profile-photo-alt {
+  animation: photo-switch 10s linear infinite;
+}
+
+@keyframes photo-switch {
+  0%,
+  46% {
+    opacity: 0;
+  }
+
+  50%,
+  96% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
 }
 
 .image-contact {
@@ -149,49 +181,52 @@ a {
   gap: 16px;
 }
 
-.image-contact .opportunity-box {
-  margin-top: 30px;
-  padding: 8px 10px;
-  background: #fff4e6;
-  border-left: 4px solid orange;
-  border-radius: 8px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-  text-align: left;
-  max-width: 260px;
-}
-
-.image-contact .opportunity-title {
-  margin: 0 0 4px;
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1.3;
-  color: #000;
-}
-
-.image-contact .opportunity-text {
-  margin: 0;
-  font-size: 11px;
-  line-height: 1.4;
-  color: black;
-}
-
 .hero-text h1 {
   font-size: 40px;
   font-weight: 800;
   color: #000;
-  margin: 0 0 20px;
+  margin: 0 0 12px;
+  text-align: center;
 }
 
 .hero-text p {
   font-size: 15px;
   line-height: 1.7;
-  margin: 0 0 28px;
+  margin: 0 0 14px;
+  text-align: left;
+}
+
+.hero-text .hero-tagline {
+  color: #555;
+  text-align: center;
+}
+
+.hero-divider {
+  margin: 20px 0;
+  border: 0;
+  border-top: 1px solid #ddd;
+}
+
+.hero-subtitle {
+  margin: 0 0 10px;
+  font-size: 17px;
+  color: #000;
+  text-align: left;
+}
+
+.text-link {
+  text-decoration: underline dotted 2px;
+  text-underline-offset: 4px;
+}
+
+.text-link:hover {
+  color: #f0a93b;
 }
 
 /* Banner */
 
 .banner-section {
-  margin: 50px 0 30px;
+  margin: 50px 0 0;
 }
 
 .banner-wrap {
@@ -261,7 +296,7 @@ a {
 /* Sections */
 
 .section {
-  margin-top: 80px;
+  margin-top: 45px;
   text-align: left;
 }
 
@@ -276,7 +311,7 @@ a {
 /* Publications */
 
 #publications {
-  margin-top: 20px;
+  margin-top: 5px;
 }
 
 #publications .publication-content,
@@ -339,6 +374,37 @@ a {
 
 /* Teaching */
 
+.teaching-subtitle {
+  margin: 0 0 10px;
+  font-size: 20px;
+  color: #000;
+}
+
+.course-item + .course-item {
+  margin-top: 16px;
+}
+
+.course-role,
+.course-date {
+  font-size: 14px;
+  color: #555;
+}
+
+.course-role {
+  font-style: italic;
+}
+
+.course-description {
+  margin-top: 2px;
+  font-size: 15px;
+}
+
+.teaching-divider {
+  margin: 20px 0;
+  border: 0;
+  border-top: 1px solid #ddd;
+}
+
 .mentored-students {
   padding-left: 20px;
   margin: 10px 0 0;
@@ -366,6 +432,7 @@ a {
 /* News */
 
 .news-page {
+  margin-top: 80px;
   max-width: 900px;
 }
 
@@ -498,8 +565,8 @@ a {
     gap: 28px;
   }
 
-  .hero-image img {
-    max-width: 280px;
+  .profile-photo {
+    width: 280px;
     margin: 0 auto;
   }
 
@@ -514,10 +581,6 @@ a {
 
   .image-contact p {
     font-size: 15px;
-  }
-
-  .image-contact .opportunity-box {
-    margin: 16px auto 0;
   }
 
   .hero-text {
@@ -573,6 +636,7 @@ a {
   }
 
   .news-page {
+    margin-top: 50px;
     max-width: 100%;
   }
 

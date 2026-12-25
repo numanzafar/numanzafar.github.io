@@ -8,6 +8,8 @@ const CV_URL =
   "https://docs.google.com/document/d/1zdfoc2-LBLkNjb11hweBIOdW-XOW-23p/edit?usp=sharing&ouid=114512959792367442978&rtpof=true&sd=true";
 const SCHOLAR_URL = "https://scholar.google.com/citations?user=QyrnrU8AAAAJ&hl=en";
 const LINKEDIN_URL = "https://www.linkedin.com/in/numan-zafar/";
+const AXIS_LAB_URL = "https://sites.clarkson.edu/axislab/";
+const ADVISOR_URL = "https://www.clarkson.edu/people/shafique-chaudhry";
 
 const bannerVideos = ["/banner.mp4", "/banner2.mp4"];
 
@@ -19,6 +21,16 @@ const navSections = [
 ];
 
 const publications = [
+  {
+    image: "/iui.png",
+    link: "https://doi.org/10.1145/3817122.3872807",
+    title: "Pairwise Trajectory Matching in Mid-Air PIN Entry for Behavioral Biometric Authentication in Virtual Reality",
+    authors: ["Numan Zafar", "Shafique Ahmad Chaudhry"],
+    venue: [
+      "32nd ACM Conference on Intelligent User Interfaces",
+      "(ACM IUI), Helsinki, Finland, 2027",
+    ],
+  },
   {
     image: "/icmi.png",
     link: "https://doi.org/10.1145/3776574.3831134",
@@ -133,11 +145,27 @@ const publications = [
   },
 ];
 
+const coursesTaught = [
+  {
+    title: "IS/EM 314 – Database Design & Management",
+    role: "Adjunct Instructor | Clarkson University",
+    date: "Aug 2026 – Dec 2026",
+    description:
+      "Undergraduate course covering relational database design, entity–relationship modeling, database normalization, SQL, and database implementation and management.",
+  },
+];
+
 const mentoredStudents = [
+  {
+    name: "Salem Nasereddin",
+    detail: "(B.S., Rutgers University–New Brunswick), NSF REU Summer Researcher",
+    date: "May 2026 – July 2026",
+    description: "Virtual Reality, Unity, Data Collection and Visualization, Data Analysis",
+  },
   {
     name: "Priyo Prosun",
     detail: "(Ph.D., Clarkson University)",
-    date: "Jan 2025 – Current",
+    date: "Jan 2025 – July 2026",
     description: "Virtual Reality, Unity, Machine Learning, server usage, and maintenance.",
   },
   {
@@ -238,7 +266,10 @@ function App() {
         <main className="container">
           <section className="hero">
             <div className="hero-image">
-              <img src="/dp.jpeg" alt="Numan" />
+              <div className="profile-photo">
+                <img src="/dp.jpeg" alt="Numan" />
+                <img src="/dp2-cropped.png" alt="" className="profile-photo-alt" />
+              </div>
 
               <div className="image-contact">
                 <p className="email-row">
@@ -250,37 +281,48 @@ function App() {
                   <MdEmail className="email-icon" />
                   <span>numanzafar7@gmail.com</span>
                 </p>
-
-                <div className="opportunity-box">
-                  <p className="opportunity-title">
-                    Open to Postdoc & Research Scientist Opportunities
-                  </p>
-                  <p className="opportunity-text">
-                    I am actively seeking postdoctoral, research scientist, and industry research
-                    roles in HCI, Spatial Computing, AR/VR/XR, AI, Human-Centered Computing, and
-                    Computer Vision.
-                  </p>
-                </div>
               </div>
             </div>
 
             <div className="hero-text">
-              <h1>Numan Zafar</h1>
+              <h1>Numan Zafar, Ph.D.</h1>
 
-              <p>PhD Candidate (ABD)</p>
-
-              <p>
-                Numan is a final-year PhD candidate in the Department of Computer Science at
-                Clarkson University. His research focuses on the intersection of human–computer
-                interaction, spatial computing, AI, and multimodal learning, and modeling user
-                behavior and cognitive patterns in immersive environments to improve interaction
-                design, user experience, usability, and trust.
+              <p className="hero-tagline">
+                Human–Computer Interaction | Spatial Computing | AI
               </p>
 
               <p>
-                Research interests include Human-Computer Interaction, Spatial Computing,
-                Interactive Systems, User Experience, Multimodal Learning, AI for HCI, AR/VR/XR,
-                and Computer Vision & Graphics.
+                Numan received his Ph.D. in Computer Science from Clarkson University, where he
+                conducted his doctoral research in the{" "}
+                <a href={AXIS_LAB_URL} target="_blank" rel="noreferrer" className="text-link">
+                  Applied Intelligence and Immersive Systems (AXIS) Lab
+                </a>{" "}
+                under the supervision of{" "}
+                <a href={ADVISOR_URL} target="_blank" rel="noreferrer" className="text-link">
+                  Dr. Shafique Ahmad Chaudhry
+                </a>
+                .
+              </p>
+
+              <p>
+                His research focuses on the intersection of human–computer interaction, spatial
+                computing, AI, and multimodal learning, with an emphasis on modeling user behavior
+                and cognitive patterns in immersive environments to improve interaction design, user
+                experience, usability, and trust.
+              </p>
+
+              <p>
+                In addition to his research, Numan has served as an Adjunct Instructor at Clarkson
+                University, where he taught Database Design & Management (IS/EM 314).
+              </p>
+
+              <hr className="hero-divider" />
+
+              <h3 className="hero-subtitle">Research Interests</h3>
+
+              <p>
+                Human–Computer Interaction, Spatial Computing, Interactive Systems, User Experience,
+                Multimodal Learning, AI for HCI, AR/VR/XR, and Computer Vision & Graphics.
               </p>
 
               <section className="banner-section">
@@ -383,6 +425,8 @@ function App() {
               <br />
               IEEE TOG
               <br />
+              ACM IUI 2027
+              <br />
               IEEE VIS 2026
               <br />
               QoMEX 2026
@@ -404,11 +448,24 @@ function App() {
           </section>
 
           <section id="teaching" className="section">
-            <h2>Teaching</h2>
+            <h2>Teaching & Mentoring</h2>
 
-            <p>
-              <strong>Students Mentored</strong>
-            </p>
+            <h3 className="teaching-subtitle">Courses Taught</h3>
+
+            {coursesTaught.map(({ title, role, date, description }) => (
+              <div key={`${title}-${date}`} className="course-item">
+                <p>
+                  <strong>{title}</strong>
+                </p>
+                <p className="course-role">{role}</p>
+                <p className="course-date">{date}</p>
+                <p className="course-description">{description}</p>
+              </div>
+            ))}
+
+            <hr className="teaching-divider" />
+
+            <h3 className="teaching-subtitle">Students Mentored</h3>
 
             <ul className="mentored-students">
               {mentoredStudents.map(({ name, detail, date, description }) => (
@@ -432,7 +489,7 @@ function App() {
       )}
 
       <footer className="bottombar">
-        <p>Updated in October 2026 by Numan</p>
+        <p>Updated in Dec 2026 by Numan</p>
       </footer>
     </div>
   );
